@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CocoSquish Corner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: sticky pill header, hero with product photo, then four tinted bands (Tunes, Focus, Break, Mood), each a soft rounded card set. Single pastel look by design. */
+:root{
+  --cream:#FFF8EE; --cream-2:#FBEEDD; --card:#FFFDF8;
+  --blush:#F9D7DC; --blush-d:#EFA9B8;
+  --sage:#D3E2CA; --sage-d:#7C9B6F;
+  --lav:#E1D8F3; --lav-d:#9985D0;
+  --cocoa:#4F3324; --cocoa-2:#7E5B46; --cocoa-3:#B58B6F;
+  --line:rgba(79,51,36,.12);
+  --shadow:0 14px 34px -16px rgba(126,91,70,.45);
+  --shadow-s:0 6px 16px -8px rgba(126,91,70,.4);
+  --display:'Fredoka','Nunito',ui-rounded,system-ui,sans-serif;
+  --body:'Nunito',ui-rounded,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{
+  margin:0;background:var(--cream);color:var(--cocoa);
+  font-family:var(--body);font-size:1rem;line-height:1.6;overflow-x:clip;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cream)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lav-d);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:.6rem;background:rgba(255,248,238,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+.brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--cocoa);font-family:var(--display);font-weight:600;font-size:1.25rem}
+.brand svg{width:2.1rem;height:2.1rem}
+.nav{display:flex;gap:.35rem;min-width:0;max-width:100%;overflow-x:auto;white-space:nowrap;padding:.25rem;background:var(--card);border-radius:999px;box-shadow:var(--shadow-s);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:.4rem .9rem;border-radius:999px;text-decoration:none;color:var(--cocoa-2);font-weight:700;font-size:.92rem;transition:background .2s,color .2s}
+.nav a:hover{background:var(--blush);color:var(--cocoa)}
+
+/* buttons and chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.8rem 1.35rem;font-weight:800;text-decoration:none;box-shadow:var(--shadow-s);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:scale(.96)}
+.btn-pink{background:var(--blush-d);color:var(--cocoa)}
+.btn-lav{background:var(--lav);color:var(--cocoa)}
+.btn-sage{background:var(--sage);color:var(--cocoa)}
+.btn-cocoa{background:var(--cocoa);color:var(--cream)}
+.btn-ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.btn-sm{padding:.5rem 1rem;font-size:.9rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:999px;padding:.4rem .9rem;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-weight:700;font-size:.9rem}
+button.chip{transition:background .2s,transform .15s}
+button.chip:hover{transform:translateY(-1px)}
+button.chip[aria-pressed="true"],button.chip[aria-selected="true"]{background:var(--lav);box-shadow:inset 0 0 0 2px var(--lav-d)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--sage);border-radius:999px;padding:.35rem .9rem;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:1.5rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:2rem 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:1rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--cocoa);background:linear-gradient(transparent 62%,var(--blush) 62%,var(--blush) 92%,transparent 92%)}
+.hero .lead{font-size:1.15rem;max-width:34rem;color:var(--cocoa-2)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.hero-art{position:relative;min-width:0;justify-self:center;width:100%;max-width:420px}
+.photo{position:relative;background:#fff;border-radius:44px;padding:.6rem;box-shadow:var(--shadow);transform:rotate(2deg)}
+.photo img{display:block;width:100%;height:auto;border-radius:36px}
+.sticker{position:absolute;background:var(--card);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.85rem;box-shadow:var(--shadow-s);white-space:nowrap}
+.sticker.s1{left:-.8rem;top:12%;transform:rotate(-6deg);background:var(--blush)}
+.sticker.s2{right:-.4rem;bottom:14%;transform:rotate(5deg);background:var(--lav)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:0;pointer-events:none}
+.blob.b1{width:340px;height:340px;background:var(--blush);opacity:.55;right:-120px;top:-90px}
+.blob.b2{width:260px;height:260px;background:var(--sage);opacity:.6;left:-100px;bottom:-110px}
+.blob.b3{width:160px;height:160px;background:var(--lav);opacity:.7;left:44%;top:6%}
+.spark{position:absolute;color:var(--blush-d);pointer-events:none}
+.float{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -8px}}
+
+/* bands */
+.band{position:relative;padding-block:4rem;overflow:hidden}
+.band.tunes{background:linear-gradient(180deg,var(--lav) 0,#EEE8F8 100%)}
+.band.focus{background:linear-gradient(180deg,#EEE8F8 0,var(--sage) 38%,#E3EDDC 100%)}
+.band.break{background:linear-gradient(180deg,#E3EDDC 0,var(--blush) 40%,#FCE6E4 100%)}
+.band.mood{background:linear-gradient(180deg,#FCE6E4 0,var(--cream) 50%)}
+.band .wrap{position:relative;z-index:1}
+.head{margin-bottom:2rem;max-width:36rem}
+.head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:.7rem 0 .6rem}
+.head p{color:var(--cocoa-2);font-size:1.05rem}
+.tag{display:inline-block;border-radius:999px;padding:.12rem .65rem;font-size:.75rem;font-weight:800;background:var(--cream-2);color:var(--cocoa-2)}
+
+/* tunes */
+.tunes-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:start}
+.tunes-grid>*{min-width:0}
+.player{display:flex;flex-direction:column;gap:1.1rem}
+.now{display:flex;align-items:center;gap:1.1rem}
+.now .orb{flex:none;width:6.2rem;height:6.2rem;border-radius:50%;background:var(--blush);display:grid;place-items:center}
+.now .orb svg{width:5rem;height:5rem}
+.playing .now .orb svg{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(.97,1.03)}}
+.now h3{font-size:1.6rem}
+.now p{color:var(--cocoa-2);font-size:.95rem;margin-top:.25rem}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:14px;margin-left:.5rem;vertical-align:middle}
+.eq i{display:block;width:3px;height:4px;border-radius:2px;background:var(--lav-d)}
+.playing .eq i{animation:eq 900ms ease-in-out infinite}
+.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.seek{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;font-variant-numeric:tabular-nums;font-size:.85rem;font-weight:700;color:var(--cocoa-2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:linear-gradient(to right,var(--lav-d) var(--p,0%),var(--cream-2) var(--p,0%));outline-offset:6px;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--lav-d);box-shadow:var(--shadow-s)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--lav-d);box-shadow:var(--shadow-s)}
+.controls{display:flex;align-items:center;justify-content:center;gap:.9rem}
+.ic{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--cream-2);transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s}
+.ic:hover{transform:scale(1.08)}.ic:active{transform:scale(.92)}
+.ic svg{width:1.3rem;height:1.3rem}
+.ic.big{width:4.2rem;height:4.2rem;background:var(--blush-d);box-shadow:var(--shadow-s)}
+.ic.big svg{width:1.8rem;height:1.8rem}
+.ic[aria-pressed="true"]{background:var(--lav);box-shadow:inset 0 0 0 2px var(--lav-d)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1rem;border-top:2px dashed var(--line)}
+.extras label,.lbl{display:block;font-weight:800;font-size:.85rem;margin-bottom:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem}
+.sleepnote{font-size:.85rem;color:var(--cocoa-2);margin-top:.4rem;min-height:1.3em;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:.7rem}
+.track{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;width:100%;text-align:left;border:0;background:var(--card);border-radius:22px;padding:.8rem 1rem;box-shadow:var(--shadow-s);transition:transform .18s,background .2s}
+.track:hover{transform:translateX(4px)}
+.track[aria-current="true"]{background:#fff;box-shadow:inset 0 0 0 3px var(--lav-d),var(--shadow-s)}
+.track .dot{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center}
+.track .dot svg{width:1.1rem;height:1.1rem}
+.track b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.2}
+.track small{color:var(--cocoa-2);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* focus */
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.focus-grid>*{min-width:0}
+.timer{display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:center}
+.ringbox{position:relative;width:min(100%,250px);aspect-ratio:1}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .t{position:absolute;inset:0;display:grid;place-content:center;gap:.1rem}
+.ringbox .time{font-family:var(--display);font-weight:600;font-size:3.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.ringbox .state{font-weight:800;font-size:.85rem;color:var(--cocoa-2);letter-spacing:.05em;text-transform:uppercase}
+.ring-bg{stroke:var(--cream-2)}
+.ring-fg{stroke:var(--sage-d);transition:stroke-dashoffset .3s linear,stroke .3s}
+.timer.is-break .ring-fg{stroke:var(--blush-d)}
+.banner{display:none;background:var(--blush);border-radius:20px;padding:.9rem 1rem;font-weight:700;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;text-align:left}
+.banner.show{display:flex}
+.stat{font-weight:700;color:var(--cocoa-2);font-size:.92rem}
+.todo h3{font-size:1.4rem;margin-bottom:.3rem}
+.todo .sub{color:var(--cocoa-2);font-size:.92rem;margin-bottom:1rem}
+.add{display:flex;gap:.5rem;margin-bottom:1rem}
+.add input{flex:1;min-width:0;border:0;border-radius:999px;padding:.7rem 1.1rem;background:var(--cream-2);font:inherit;color:var(--cocoa);box-shadow:inset 0 0 0 2px transparent}
+.add input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--sage-d)}
+.add input::placeholder{color:var(--cocoa-3)}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.items li{display:flex;align-items:center;gap:.7rem;background:var(--cream);border-radius:16px;padding:.55rem .6rem .55rem .8rem}
+.items li span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.items li.done span{text-decoration:line-through;color:var(--cocoa-3)}
+.check{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:3px solid var(--sage-d);background:transparent;display:grid;place-items:center;padding:0}
+.check svg{width:.9rem;height:.9rem;opacity:0;transition:opacity .15s}
+li.done .check{background:var(--sage-d)}li.done .check svg{opacity:1}
+.x{flex:none;border:0;background:transparent;width:2rem;height:2rem;border-radius:50%;color:var(--cocoa-3);font-size:1.2rem;line-height:1}
+.x:hover{background:var(--blush)}
+.empty{color:var(--cocoa-2);padding:.6rem .2rem}
+.prog{font-weight:800;font-size:.85rem;color:var(--cocoa-2);margin-top:.8rem}
+
+/* break */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.panel{display:none}
+.panel.on{display:block}
+.break-card{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.break-card>*{min-width:0}
+.stage{display:grid;place-items:center;min-height:300px;position:relative}
+.halo{position:absolute;width:min(78%,270px);aspect-ratio:1;border-radius:50%;background:var(--lav);opacity:.55;transition-property:transform;transition-timing-function:ease-in-out}
+.breath-orb{position:relative;width:min(56%,190px);aspect-ratio:1;transition-property:transform;transition-timing-function:ease-in-out}
+.breath-orb svg,.pad svg{width:100%;height:100%;display:block;overflow:visible}
+.phase{font-family:var(--display);font-weight:600;font-size:1.9rem;margin-bottom:.4rem}
+.cnt{font-variant-numeric:tabular-nums}
+.copy p{color:var(--cocoa-2);margin-bottom:1.1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem}
+.step{background:var(--cream);border-radius:22px;padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;transition:background .25s,transform .25s}
+.step h3{font-size:1.1rem}
+.step p{font-size:.92rem;color:var(--cocoa-2);flex:1}
+.step.done{background:var(--sage)}
+.step.done p{color:var(--cocoa)}
+.step .btn{align-self:flex-start}
+.pad-wrap{display:grid;place-items:center;gap:1rem;text-align:center}
+.pad{position:relative;border:0;background:transparent;padding:0;width:min(78vw,250px);aspect-ratio:1;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.pad.pressed{transform:scale(1.14,.84);transition-duration:.07s}
+.pad{filter:drop-shadow(0 14px 14px rgba(126,91,70,.28))}
+.pad.pressed,.breath-orb.sq{--open:0}
+.counter{font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.pop{position:absolute;pointer-events:none;font-family:var(--display);font-weight:600;color:var(--blush-d);font-size:1.3rem;animation:pop .8s ease-out forwards;z-index:2}
+@keyframes pop{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-46px) scale(1.2)}}
+.msg{min-height:1.6em;font-weight:700;color:var(--cocoa-2)}
+
+/* mood */
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.mood-btn{display:flex;flex-direction:column;align-items:center;gap:.6rem;border:0;border-radius:26px;background:var(--card);padding:1.2rem .6rem;font-weight:800;box-shadow:var(--shadow-s);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.mood-btn:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.mood-btn[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--lav-d),var(--shadow-s);background:#fff}
+.mood-btn svg{width:3.6rem;height:3.6rem}
+.result{margin-top:1.4rem;display:none;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
+.result.show{display:grid}
+.result>*{min-width:0}
+.result svg{width:4.4rem;height:4.4rem}
+.result h3{font-size:1.4rem;margin-bottom:.3rem}
+.result p{color:var(--cocoa-2)}
+.result .row{margin-top:.9rem}
+
+footer{background:var(--cream);padding-block:2.5rem 3rem;text-align:center;color:var(--cocoa-2)}
+footer .brand{justify-content:center;margin-bottom:.5rem}
+
+@media (max-width:860px){
+  .hero .wrap,.tunes-grid,.focus-grid,.break-card{grid-template-columns:1fr}
+  .hero{padding-block:1.2rem 3rem}
+  .hero-art{max-width:340px}
+  .moods{grid-template-columns:repeat(2,1fr)}
+  .band{padding-block:3rem}
+  .stage{min-height:260px}
+}
+@media (max-width:480px){
+  .now .orb{width:4.8rem;height:4.8rem}.now .orb svg{width:3.9rem;height:3.9rem}
+  .extras{grid-template-columns:1fr}
+  .card{padding:1.15rem;border-radius:24px}
+  .result{grid-template-columns:1fr}
+  .sticker.s1{left:0}.sticker.s2{right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+
+<!-- shared illustration: the CocoSquish character -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cg" cx="42%" cy="34%" r="75%"><stop offset="0" stop-color="#FFFEFA"/><stop offset="1" stop-color="#F1DFCB"/></radialGradient>
+    <symbol id="coco" viewBox="0 0 200 210">
+      <circle cx="100" cy="112" r="92" fill="none" stroke="#B07A55" stroke-width="16"/>
+      <circle cx="100" cy="112" r="92" fill="none" stroke="#D6A97F" stroke-width="16" stroke-dasharray="11 11"/>
+      <circle cx="100" cy="112" r="82" fill="url(#cg)"/>
+      <ellipse cx="68" cy="68" rx="22" ry="12" fill="#fff" opacity=".55" transform="rotate(-30 68 68)"/>
+      <ellipse cx="58" cy="132" rx="15" ry="10" fill="#F5B3BF" opacity=".85"/>
+      <ellipse cx="142" cy="132" rx="15" ry="10" fill="#F5B3BF" opacity=".85"/>
+      <g style="opacity:var(--open,1)">
+        <circle cx="74" cy="112" r="8.5" fill="#4F3324"/><circle cx="126" cy="112" r="8.5" fill="#4F3324"/>
+        <circle cx="77" cy="108.5" r="2.8" fill="#fff"/><circle cx="129" cy="108.5" r="2.8" fill="#fff"/>
+      </g>
+      <g style="opacity:calc(1 - var(--open,1))" fill="none" stroke="#4F3324" stroke-width="5" stroke-linecap="round">
+        <path d="M65 114 Q74 105 83 114"/><path d="M117 114 Q126 105 135 114"/>
+      </g>
+      <path d="M88 132 Q100 144 112 132" fill="none" stroke="#4F3324" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="84" cy="22" rx="22" ry="11" fill="#9DBB8F" transform="rotate(-24 84 22)"/>
+      <ellipse cx="116" cy="22" rx="22" ry="11" fill="#B5CFA8" transform="rotate(24 116 22)"/>
+      <circle cx="100" cy="21" r="5" fill="#8FB080"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.100 7.200 12 1z" fill="currentColor"/></symbol>
+    <symbol id="flower" viewBox="0 0 60 60">
+      <g fill="#fff" stroke="#EBD9DF" stroke-width="1.5">
+        <ellipse cx="30" cy="14" rx="9" ry="13"/><ellipse cx="30" cy="14" rx="9" ry="13" transform="rotate(72 30 30)"/>
+        <ellipse cx="30" cy="14" rx="9" ry="13" transform="rotate(144 30 30)"/><ellipse cx="30" cy="14" rx="9" ry="13" transform="rotate(216 30 30)"/>
+        <ellipse cx="30" cy="14" rx="9" ry="13" transform="rotate(288 30 30)"/>
+      </g>
+      <circle cx="30" cy="30" r="5" fill="#F7D88A"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 60 40"><path d="M2 38C6 14 26 2 58 2 54 26 34 40 2 38z" fill="#B5CFA8"/><path d="M4 36C20 24 34 14 52 6" stroke="#8FB080" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#coco"/></svg><span>CocoSquish</span></a>
+    <nav class="nav" aria-label="Fitur">
+      <a href="#tunes">Coco Tunes</a><a href="#focus">Coco Focus</a><a href="#break">Squish Break</a><a href="#mood">Coco Mood</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <svg class="spark float" style="left:6%;top:14%;width:26px;height:26px" aria-hidden="true"><use href="#spark"/></svg>
+  <svg class="spark float" style="left:47%;bottom:10%;width:18px;height:18px;color:var(--lav-d);animation-delay:1.2s" aria-hidden="true"><use href="#spark"/></svg>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Bonus untuk pemilik CocoSquish</span>
+      <h1>Squish dulu, <em>tenang</em> kemudian.</h1>
+      <p class="lead">Sudut kecil untuk hari belajar yang padat. Dengarkan audio yang menenangkan, atur waktu fokus, lalu istirahat sebentar bersama si kelapa yang lembut.</p>
+      <div class="cta">
+        <a class="btn btn-pink" href="#tunes">Putar Coco Tunes</a>
+        <a class="btn btn-lav" href="#break">Mulai Squish Break</a>
+      </div>
+      <div class="facts"><span class="chip">5 audio santai</span><span class="chip">Timer fokus</span><span class="chip">Peregangan 1 menit</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="photo float">
+        <img src="cocosquish.jpg" alt="CocoSquish, squishy berbentuk kelapa dengan wajah tersenyum, bunga kamboja, dan potongan kelapa">
+      </div>
+      <span class="sticker s1">Remas pelan</span>
+      <span class="sticker s2">Napas dalam</span>
+    </div>
+  </div>
+</section>
+
+<!-- COCO TUNES -->
+<section class="band tunes" id="tunes">
+  <svg class="spark float" style="right:8%;top:10%;width:24px;height:24px;color:#fff" aria-hidden="true"><use href="#spark"/></svg>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" style="background:var(--card)">Soothing audio</span>
+      <h2>Coco Tunes</h2>
+      <p>Lima audio pelan untuk menemani belajar, menenangkan pikiran, atau bersiap tidur. Pilih satu lalu biarkan mengalir.</p>
+    </div>
+    <div class="tunes-grid">
+      <div class="card player" id="player">
+        <div class="now">
+          <div class="orb"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#coco"/></svg></div>
+          <div style="min-width:0">
+            <span class="tag" id="nTag">Tenang</span>
+            <h3 id="nTitle">Cocoa Hush<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+            <p id="nDesc"></p>
+          </div>
+        </div>
+        <div class="seek">
+          <span id="cur">0:00</span>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Posisi audio">
+          <span id="tot">0:00</span>
+        </div>
+        <div class="controls">
+          <button class="ic" id="loop" aria-pressed="true" aria-label="Ulangi trek ini" title="Ulangi trek ini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg>
+          </button>
+          <button class="ic" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.4v14H6zM20 5v14L9.500 12z"/></svg></button>
+          <button class="ic big" id="play" aria-label="Putar"><svg id="playIc" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15a1 1 0 001.500.87l12-7.500a1 1 0 000-1.740l-12-7.500A1 1 0 007 4.500z"/></svg></button>
+          <button class="ic" id="next" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.600 5H18v14h-2.400zM4 5l10.500 7L4 19z"/></svg></button>
+          <button class="ic" id="muteBtn" aria-label="Volume" style="visibility:hidden"></button>
+        </div>
+        <div class="extras">
+          <div>
+            <label for="vol">Volume</label>
+            <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+          </div>
+          <div>
+            <span class="lbl" id="sleepLbl">Timer tidur</span>
+            <div class="row" role="group" aria-labelledby="sleepLbl" id="sleepRow"></div>
+            <div class="sleepnote" id="sleepNote" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="tracks" aria-label="Daftar audio"></div>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+</section>
+
+<!-- COCO FOCUS -->
+<section class="band focus" id="focus">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" style="background:var(--card)">Timer belajar</span>
+      <h2>Coco Focus</h2>
+      <p>Belajar dalam sesi pendek, istirahat sebentar, lalu ulangi. Tulis juga misi kecil untuk hari ini.</p>
+    </div>
+    <div class="focus-grid">
+      <div class="card timer" id="timer">
+        <div class="row" role="group" aria-label="Pilihan durasi" id="presets"></div>
+        <div class="row" role="tablist" aria-label="Mode timer" id="modes">
+          <button class="chip" role="tab" data-mode="focus" aria-selected="true">Fokus</button>
+          <button class="chip" role="tab" data-mode="break" aria-selected="false">Istirahat</button>
+        </div>
+        <div class="ringbox">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ring-bg" cx="110" cy="110" r="96" fill="none" stroke-width="16"/>
+            <circle class="ring-fg" id="ring" cx="110" cy="110" r="96" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"/>
+          </svg>
+          <div class="t"><div class="time" id="time" role="timer">25:00</div><div class="state" id="tState">Siap fokus</div></div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-sage" id="tStart">Mulai</button>
+          <button class="btn btn-ghost" id="tReset">Ulangi</button>
+        </div>
+        <div class="banner" id="banner" role="status">
+          <span id="bannerTxt">Sesi selesai. Waktunya istirahat.</span>
+          <a class="btn btn-pink btn-sm" href="#break">Ambil Squish Break</a>
+        </div>
+        <div class="stat" id="sessions"></div>
+      </div>
+      <div class="card todo">
+        <h3>Misi Hari Ini</h3>
+        <p class="sub">Contoh misi sudah ada. Hapus atau ganti sesukamu.</p>
+        <form class="add" id="addForm">
+          <input id="newTask" type="text" placeholder="Tulis satu misi kecil" maxlength="80" autocomplete="off" aria-label="Misi baru">
+          <button class="btn btn-sage btn-sm" type="submit">Tambah</button>
+        </form>
+        <ul class="items" id="items"></ul>
+        <div class="prog" id="prog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SQUISH BREAK -->
+<section class="band break" id="break">
+  <svg class="spark float" style="left:5%;top:8%;width:22px;height:22px;color:#fff" aria-hidden="true"><use href="#spark"/></svg>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" style="background:var(--card)">Istirahat singkat</span>
+      <h2>Squish Break</h2>
+      <p>Lima menit untuk turunkan bahu, atur napas, dan remas si kelapa. Pilih cara istirahatmu.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Jenis istirahat" id="breakTabs">
+      <button class="chip" role="tab" id="tab-breath" aria-controls="p-breath" aria-selected="true" data-tab="breath">Napas</button>
+      <button class="chip" role="tab" id="tab-move" aria-controls="p-move" aria-selected="false" data-tab="move">Gerak</button>
+      <button class="chip" role="tab" id="tab-squish" aria-controls="p-squish" aria-selected="false" data-tab="squish">Squish</button>
+    </div>
+    <div class="card">
+      <div class="panel on" id="p-breath" role="tabpanel" aria-labelledby="tab-breath">
+        <div class="break-card">
+          <div class="stage">
+            <div class="halo" id="halo"></div>
+            <div class="breath-orb" id="orb"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#coco"/></svg></div>
+          </div>
+          <div class="copy">
+            <div class="phase" id="phase">Siap?</div>
+            <p id="phaseSub">Tarik napas 4 hitungan, tahan 4, lalu buang pelan selama 6. Ikuti kelapa yang mengembang dan mengempis.</p>
+            <div class="row">
+              <button class="btn btn-lav" id="bStart">Mulai bernapas</button>
+              <span class="chip" id="bCount" style="display:none">Putaran 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="p-move" role="tabpanel" aria-labelledby="tab-move">
+        <div class="steps" id="steps"></div>
+        <div class="prog" id="moveProg"></div>
+      </div>
+      <div class="panel" id="p-squish" role="tabpanel" aria-labelledby="tab-squish">
+        <div class="pad-wrap">
+          <div class="counter" id="count">0</div>
+          <div class="msg" id="sqMsg" aria-live="polite">Tekan atau ketuk si kelapa.</div>
+          <button class="pad" id="pad" aria-label="Squish kelapa"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#coco"/></svg></button>
+          <div class="stat" id="sqTotal"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COCO MOOD -->
+<section class="band mood" id="mood">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" style="background:var(--lav)">Cek perasaan</span>
+      <h2>Coco Mood</h2>
+      <p>Pilih perasaanmu saat ini. Kamu akan dapat satu audio dan satu aktivitas yang cocok.</p>
+    </div>
+    <div class="moods" id="moods"></div>
+    <div class="card result" id="result" aria-live="polite">
+      <div id="rFace"></div>
+      <div>
+        <h3 id="rTitle"></h3>
+        <p id="rText"></p>
+        <div class="row">
+          <button class="btn btn-pink btn-sm" id="rPlay"></button>
+          <button class="btn btn-lav btn-sm" id="rGo"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 200 210" aria-hidden="true"><use href="#coco"/></svg><span>CocoSquish Corner</span></a>
+    <p>Dibuat dengan sayang untuk pemilik CocoSquish. Selamat belajar dan jangan lupa istirahat.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const go=id=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+
+  /* ---------- sound effects (WebAudio, only after a tap) ---------- */
+  let ac=null;
+  function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+  function tone(freq,t0,dur,vol,type,slideTo){
+    const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(freq,c.currentTime+t0);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,c.currentTime+t0+dur);
+    g.gain.setValueAtTime(0.0001,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,c.currentTime+t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);
+    o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+0.05);
+  }
+  const chime=()=>{[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*0.22,0.9,0.12))};
+  const blip=()=>tone(420+Math.random()*120,0,0.16,0.1,'sine',200);
+
+  /* ---------- Coco Tunes ---------- */
+  // Nama, mood, dan deskripsi tiap audio bisa diganti di sini.
+  const TRACKS=[
+    {title:'Cocoa Hush',tag:'Tenang',dur:'5:34',src:'audio/track1.mp3',color:'var(--blush)',desc:'Nada rendah yang hangat untuk menenangkan pikiran.'},
+    {title:'Soft Drift',tag:'Fokus',dur:'5:16',src:'audio/track2.mp3',color:'var(--lav)',desc:'Mengalir pelan di latar saat membaca atau mengerjakan soal.'},
+    {title:'Sage Breeze',tag:'Segar',dur:'4:59',src:'audio/track3.mp3',color:'var(--sage)',desc:'Lebih cerah dan ringan untuk menyegarkan suasana.'},
+    {title:'Moon Milk',tag:'Rileks',dur:'5:06',src:'audio/track4.mp3',color:'var(--blush)',desc:'Lembut dan hening, pas sebelum istirahat atau tidur.'},
+    {title:'Lavender Hour',tag:'Belajar',dur:'5:00',src:'audio/track5.mp3',color:'var(--lav)',desc:'Teman belajar yang tenang untuk satu jam penuh.'}
+  ];
+  const audio=$('#audio'),player=$('#player');
+  let idx=0,sleepEnd=0,sleepTimer=null,userVol=0.7;
+  const PLAY='<path d="M7 4.500v15a1 1 0 001.500.87l12-7.500a1 1 0 000-1.740l-12-7.500A1 1 0 007 4.500z"/>';
+  const PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  const playGlyph='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15a1 1 0 001.500.87l12-7.500a1 1 0 000-1.740l-12-7.500A1 1 0 007 4.500z"/></svg>';
+  const barsGlyph='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="9" width="3.500" height="11" rx="1.700"/><rect x="10.200" y="4" width="3.500" height="16" rx="1.700"/><rect x="16.500" y="12" width="3.500" height="8" rx="1.700"/></svg>';
+  const list=$('#tracks');
+  TRACKS.forEach((t,i)=>{
+    const b=document.createElement('button');b.className='track';b.type='button';
+    b.innerHTML='<span class="dot" style="background:'+t.color+'">'+playGlyph+'</span><span style="min-width:0"><b>'+t.title+'</b><span class="tag">'+t.tag+'</span></span><small>'+t.dur+'</small>';
+    b.addEventListener('click',()=>{ if(i===idx&&!audio.paused){audio.pause()} else load(i,true) });
+    list.appendChild(b);
+  });
+  function paintList(){
+    $$('.track',list).forEach((b,i)=>{
+      b.setAttribute('aria-current',i===idx?'true':'false');
+      $('.dot',b).innerHTML=(i===idx&&!audio.paused)?barsGlyph:playGlyph;
+    });
+  }
+  function paintNow(){
+    const t=TRACKS[idx];$('#nTag').textContent=t.tag;
+    $('#nTitle').firstChild.textContent=t.title;$('#nDesc').textContent=t.desc;
+  }
+  function load(i,autoplay){
+    idx=(i+TRACKS.length)%TRACKS.length;audio.src=TRACKS[idx].src;audio.loop=$('#loop').getAttribute('aria-pressed')==='true';
+    $('#seek').value=0;paintRange($('#seek'));$('#cur').textContent='0:00';$('#tot').textContent=TRACKS[idx].dur;
+    paintNow();paintList();
+    if(autoplay){audio.play().catch(()=>{})}
+  }
+  function paintRange(el){const p=((el.value-el.min)/(el.max-el.min))*100;el.style.setProperty('--p',p+'%')}
+  audio.addEventListener('play',()=>{player.classList.add('playing');$('#playIc').innerHTML=PAUSE;$('#play').setAttribute('aria-label','Jeda');paintList()});
+  audio.addEventListener('pause',()=>{player.classList.remove('playing');$('#playIc').innerHTML=PLAY;$('#play').setAttribute('aria-label','Putar');paintList()});
+  audio.addEventListener('loadedmetadata',()=>{if(isFinite(audio.duration))$('#tot').textContent=fmt(audio.duration)});
+  audio.addEventListener('timeupdate',()=>{
+    if(!audio.duration)return;const s=$('#seek');
+    if(!s.dataset.drag){s.value=(audio.currentTime/audio.duration)*100;paintRange(s)}
+    $('#cur').textContent=fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended',()=>{ if(!audio.loop) load(idx+1,true) });
+  $('#seek').addEventListener('input',e=>{
+    const s=e.target;s.dataset.drag='1';paintRange(s);
+    if(audio.duration)$('#cur').textContent=fmt(s.value/100*audio.duration);
+  });
+  $('#seek').addEventListener('change',e=>{
+    const s=e.target;delete s.dataset.drag;if(audio.duration)audio.currentTime=s.value/100*audio.duration;
+  });
+  $('#play').addEventListener('click',()=>{ if(!audio.src||audio.src===location.href)load(idx,true); else if(audio.paused)audio.play().catch(()=>{}); else audio.pause() });
+  $('#prev').addEventListener('click',()=>load(idx-1,!audio.paused));
+  $('#next').addEventListener('click',()=>load(idx+1,!audio.paused));
+  $('#loop').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);audio.loop=on});
+  $('#vol').addEventListener('input',e=>{userVol=+e.target.value;audio.volume=userVol;paintRange(e.target)});
+  audio.volume=userVol;paintRange($('#vol'));
+  // sleep timer
+  const sleepRow=$('#sleepRow');
+  [['Mati',0],['15 mnt',15],['30 mnt',30],['45 mnt',45]].forEach(([l,m],i)=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.dataset.min=m;b.setAttribute('aria-pressed',i===0);
+    b.addEventListener('click',()=>setSleep(m));sleepRow.appendChild(b);
+  });
+  function setSleep(m){
+    clearInterval(sleepTimer);$$('button',sleepRow).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.min===m));
+    audio.volume=userVol;
+    if(!m){$('#sleepNote').textContent='';return}
+    sleepEnd=Date.now()+m*60000;
+    sleepTimer=setInterval(()=>{
+      const left=(sleepEnd-Date.now())/1000;
+      if(left<=0){clearInterval(sleepTimer);audio.pause();audio.volume=userVol;$('#sleepNote').textContent='Audio berhenti. Selamat istirahat.';$$('button',sleepRow).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.min===0));return}
+      if(left<8)audio.volume=userVol*(left/8);
+      $('#sleepNote').textContent='Berhenti dalam '+fmt(left);
+    },500);
+    $('#sleepNote').textContent='Berhenti dalam '+fmt(m*60);
+  }
+  load(0,false);
+
+  /* ---------- Coco Focus ---------- */
+  const PRESETS=[[25,5],[50,10],[15,3]];
+  let cfg={focus:25,break:5},mode='focus',total=25*60,left=total,running=false,endAt=0,tick=null;
+  const C=603.19,ring=$('#ring'),timerEl=$('#timer'),origTitle=document.title;
+  const today=()=>new Date().toISOString().slice(0,10);
+  let sess=store.get('cs_sessions',{d:today(),n:0});if(sess.d!==today())sess={d:today(),n:0};
+  const presetRow=$('#presets');
+  PRESETS.forEach(([f,b],i)=>{
+    const el=document.createElement('button');el.type='button';el.className='chip';el.textContent=f+' / '+b+' menit';el.setAttribute('aria-pressed',i===0);
+    el.addEventListener('click',()=>{cfg={focus:f,break:b};$$('button',presetRow).forEach(x=>x.setAttribute('aria-pressed',x===el));setMode(mode)});
+    presetRow.appendChild(el);
+  });
+  function paintTimer(){
+    $('#time').textContent=fmt(Math.ceil(left));
+    ring.style.strokeDashoffset=C*(1-left/total);
+    $('#tStart').textContent=running?'Jeda':(left<total?'Lanjut':'Mulai');
+    $('#tState').textContent=running?(mode==='focus'?'Sedang fokus':'Istirahat dulu'):(mode==='focus'?'Siap fokus':'Siap istirahat');
+    timerEl.classList.toggle('is-break',mode==='break');
+    $('#sessions').textContent=sess.n?('Sesi fokus hari ini: '+sess.n):'Belum ada sesi fokus hari ini.';
+    document.title=running?fmt(Math.ceil(left))+' | CocoSquish Corner':origTitle;
+  }
+  function setMode(m){
+    clearInterval(tick);running=false;mode=m;total=cfg[m]*60;left=total;
+    $$('#modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));paintTimer();
+  }
+  function run(){
+    ctx();running=true;endAt=Date.now()+left*1000;$('#banner').classList.remove('show');
+    clearInterval(tick);tick=setInterval(()=>{
+      left=(endAt-Date.now())/1000;
+      if(left<=0){finish();return}
+      paintTimer();
+    },250);paintTimer();
+  }
+  function finish(){
+    clearInterval(tick);running=false;left=0;chime();
+    if(mode==='focus'){
+      sess.n++;store.set('cs_sessions',sess);
+      $('#bannerTxt').textContent='Sesi fokus selesai. Kamu hebat! Waktunya istirahat sebentar.';
+    }else{
+      $('#bannerTxt').textContent='Istirahat selesai. Siap lanjut belajar?';
+    }
+    const next=mode==='focus'?'break':'focus';
+    $('#banner').classList.add('show');
+    $$('#banner a')[0].style.display=mode==='focus'?'':'none';
+    setMode(next);$('#banner').classList.add('show');
+  }
+  $('#tStart').addEventListener('click',()=>{ if(running){clearInterval(tick);running=false;paintTimer()} else run() });
+  $('#tReset').addEventListener('click',()=>setMode(mode));
+  $$('#modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  paintTimer();
+
+  // to-do
+  let todos=store.get('cs_todos',null);
+  if(!todos)todos=[{t:'Rangkum satu bab materi',d:false},{t:'Kerjakan 5 soal latihan',d:false},{t:'Minum segelas air putih',d:true}];
+  const itemsEl=$('#items');
+  function paintTodos(){
+    store.set('cs_todos',todos);itemsEl.innerHTML='';
+    if(!todos.length){const li=document.createElement('li');li.innerHTML='<span class="empty">Belum ada misi. Tulis satu di atas.</span>';itemsEl.appendChild(li)}
+    todos.forEach((o,i)=>{
+      const li=document.createElement('li');if(o.d)li.className='done';
+      const c=document.createElement('button');c.className='check';c.type='button';c.setAttribute('aria-label',(o.d?'Batalkan selesai: ':'Tandai selesai: ')+o.t);
+      c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+      c.addEventListener('click',()=>{todos[i].d=!todos[i].d;if(todos[i].d)blip();paintTodos()});
+      const s=document.createElement('span');s.textContent=o.t;
+      const x=document.createElement('button');x.className='x';x.type='button';x.setAttribute('aria-label','Hapus misi');x.textContent='×';
+      x.addEventListener('click',()=>{todos.splice(i,1);paintTodos()});
+      li.append(c,s,x);itemsEl.appendChild(li);
+    });
+    const done=todos.filter(o=>o.d).length;
+    $('#prog').textContent=todos.length?(done+' dari '+todos.length+' misi selesai'+(done===todos.length?'. Mantap!':'')):'';
+  }
+  $('#addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#newTask').value.trim();if(!v)return;todos.push({t:v,d:false});$('#newTask').value='';paintTodos()});
+  paintTodos();
+
+  /* ---------- Squish Break ---------- */
+  function showTab(n){
+    $$('#breakTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
+    $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
+  }
+  $$('#breakTabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab!=='breath')stopBreath();showTab(b.dataset.tab)}));
+
+  // breathing
+  const orb=$('#orb'),halo=$('#halo');let bOn=false,bTimer=null,cycles=0;
+  const PH=[['Tarik napas',4,1.22,true],['Tahan',4,1.22,false],['Buang napas',6,.9,false]];
+  function setScale(s,d){[orb,halo].forEach(el=>{el.style.transitionDuration=d+'s';el.style.transform='scale('+s+')'})}
+  function phaseStep(i){
+    if(!bOn)return;const [name,d,sc,open]=PH[i];
+    $('#phase').textContent=name;orb.classList.toggle('sq',!open);orb.style.setProperty('--open',open?1:0);
+    setScale(sc,i===1?0:d);
+    let n=d;$('#phaseSub').innerHTML='<span class="cnt">'+n+'</span> detik';
+    const iv=setInterval(()=>{n--;if(n>0&&bOn)$('#phaseSub').innerHTML='<span class="cnt">'+n+'</span> detik'},1000);
+    bTimer=setTimeout(()=>{
+      clearInterval(iv);
+      if(i===2){cycles++;$('#bCount').textContent='Putaran '+cycles;}
+      phaseStep((i+1)%3);
+    },d*1000);
+    bTimer._iv=iv;
+  }
+  function stopBreath(){
+    bOn=false;clearTimeout(bTimer);if(bTimer&&bTimer._iv)clearInterval(bTimer._iv);
+    setScale(1,.8);orb.style.setProperty('--open',1);
+    $('#phase').textContent=cycles>=3?'Bagus sekali':'Siap?';
+    $('#phaseSub').textContent=cycles>=3?'Kamu menyelesaikan '+cycles+' putaran. Rasakan bahumu lebih ringan.':'Tarik napas 4 hitungan, tahan 4, lalu buang pelan selama 6. Ikuti kelapa yang mengembang dan mengempis.';
+    $('#bStart').textContent='Mulai bernapas';
+  }
+  $('#bStart').addEventListener('click',()=>{
+    if(bOn){stopBreath();return}
+    cycles=0;bOn=true;$('#bCount').style.display='';$('#bCount').textContent='Putaran 0';$('#bStart').textContent='Berhenti';phaseStep(0);
+  });
+
+  // move
+  const MOVES=[
+    ['Luruskan leher','Miringkan kepala ke kanan lalu ke kiri. Tahan masing-masing 10 detik.'],
+    ['Putar bahu','Putar kedua bahu ke belakang sebanyak 10 kali dengan gerakan besar.'],
+    ['Regangkan tangan','Buka dan kepalkan jari 10 kali, lalu putar pergelangan tangan.'],
+    ['Istirahatkan mata','Lihat benda yang jauh, sekitar 6 meter, selama 20 detik.'],
+    ['Minum air','Minum satu gelas air putih dengan pelan.']
+  ];
+  let moveDone=store.get('cs_move',[]);if(!Array.isArray(moveDone)||moveDone.length!==MOVES.length)moveDone=MOVES.map(()=>false);
+  function paintMoves(){
+    const box=$('#steps');box.innerHTML='';
+    MOVES.forEach(([h,p],i)=>{
+      const d=document.createElement('div');d.className='step'+(moveDone[i]?' done':'');
+      d.innerHTML='<h3></h3><p></p>';$('h3',d).textContent=h;$('p',d).textContent=p;
+      const b=document.createElement('button');b.type='button';b.className='btn btn-sm '+(moveDone[i]?'btn-cocoa':'btn-sage');b.textContent=moveDone[i]?'Selesai':'Sudah';
+      b.setAttribute('aria-pressed',moveDone[i]);
+      b.addEventListener('click',()=>{moveDone[i]=!moveDone[i];if(moveDone[i])blip();store.set('cs_move',moveDone);paintMoves()});
+      d.appendChild(b);box.appendChild(d);
+    });
+    const n=moveDone.filter(Boolean).length;
+    $('#moveProg').textContent=n===MOVES.length?'Semua gerakan selesai. Tubuhmu siap lanjut belajar.':n+' dari '+MOVES.length+' gerakan selesai';
+  }
+  paintMoves();
+
+  // squish pad
+  const pad=$('#pad');let cnt=0,allTime=store.get('cs_squish',0);
+  const MSG=[[1,'Lembut sekali.'],[10,'Terus remas, pelan pelan.'],[25,'Bahumu mulai turun, kan?'],[50,'Wah, kamu jago meremas.'],[100,'Seratus remasan. Tarik napas dulu.'],[200,'Sudah cukup tenang? Saatnya lanjut.']];
+  $('#sqTotal').textContent=allTime?'Total remasanmu: '+allTime:'';
+  function squish(x,y){
+    cnt++;allTime++;store.set('cs_squish',allTime);$('#count').textContent=cnt;
+    $('#sqTotal').textContent='Total remasanmu: '+allTime;
+    const m=[...MSG].reverse().find(a=>cnt>=a[0]);if(m)$('#sqMsg').textContent=m[1];
+    blip();
+    const p=document.createElement('span');p.className='pop';p.textContent=['squish','squish!','boing'][cnt%3];
+    p.style.left=x+'px';p.style.top=y+'px';pad.appendChild(p);setTimeout(()=>p.remove(),800);
+  }
+  pad.addEventListener('pointerdown',e=>{
+    e.preventDefault();pad.classList.add('pressed');
+    const r=pad.getBoundingClientRect();squish(Math.min(Math.max(e.clientX-r.left,20),r.width-60),Math.min(Math.max(e.clientY-r.top,20),r.height/2));
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>pad.classList.remove('pressed')));
+  pad.addEventListener('keydown',e=>{
+    if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();pad.classList.add('pressed');const r=pad.getBoundingClientRect();squish(r.width/2-20,r.height/3)}
+  });
+  pad.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')pad.classList.remove('pressed')});
+
+  /* ---------- Coco Mood ---------- */
+  const faces={
+    capek:'<circle cx="32" cy="32" r="30" fill="var(--lav)"/><path d="M19 29q5-5 10 0M35 29q5-5 10 0" stroke="#4F3324" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M25 44q7-4 14 0" stroke="#4F3324" stroke-width="3.500" fill="none" stroke-linecap="round"/>',
+    cemas:'<circle cx="32" cy="32" r="30" fill="var(--sage)"/><circle cx="22" cy="28" r="3.500" fill="#4F3324"/><circle cx="42" cy="28" r="3.500" fill="#4F3324"/><path d="M22 45q4-5 8 0t8 0" stroke="#4F3324" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M16 21l10-3M48 21l-10-3" stroke="#4F3324" stroke-width="3" stroke-linecap="round"/>',
+    bosan:'<circle cx="32" cy="32" r="30" fill="var(--cream-2)"/><path d="M17 28h10M37 28h10" stroke="#4F3324" stroke-width="3.500" stroke-linecap="round"/><path d="M24 44h16" stroke="#4F3324" stroke-width="3.500" stroke-linecap="round"/>',
+    semangat:'<circle cx="32" cy="32" r="30" fill="var(--blush)"/><circle cx="22" cy="27" r="3.500" fill="#4F3324"/><circle cx="42" cy="27" r="3.500" fill="#4F3324"/><path d="M19 38q13 14 26 0z" fill="#4F3324"/><ellipse cx="14" cy="38" rx="5" ry="3.500" fill="#EFA9B8"/><ellipse cx="50" cy="38" rx="5" ry="3.500" fill="#EFA9B8"/>'
+  };
+  const MOODS=[
+    {k:'capek',l:'Capek',h:'Kamu sudah bekerja keras',t:'Badan dan pikiranmu butuh jeda. Dengarkan audio yang hangat, lalu atur napas beberapa putaran.',track:0,tab:'breath',go:'Latihan napas'},
+    {k:'cemas',l:'Cemas',h:'Pelan pelan saja',t:'Napas panjang membantu pikiran turun perlahan. Mulai dengan audio yang lembut dan hening.',track:3,tab:'breath',go:'Latihan napas'},
+    {k:'bosan',l:'Bosan',h:'Ganti suasana sebentar',t:'Segarkan kepala dengan audio yang lebih cerah, lalu remas kelapa atau gerakkan badan sebentar.',track:2,tab:'squish',go:'Squish kelapa'},
+    {k:'semangat',l:'Semangat',h:'Manfaatkan energi ini',t:'Bagus sekali! Putar audio untuk fokus lalu mulai satu sesi belajar sekarang.',track:1,tab:null,go:'Mulai Coco Focus'}
+  ];
+  const mw=$('#moods');
+  MOODS.forEach((m,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='mood-btn';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+faces[m.k]+'</svg><span>'+m.l+'</span>';
+    b.addEventListener('click',()=>pickMood(i));mw.appendChild(b);
+  });
+  function pickMood(i){
+    const m=MOODS[i];$$('.mood-btn',mw).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    $('#rFace').innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true">'+faces[m.k]+'</svg>';
+    $('#rTitle').textContent=m.h;$('#rText').textContent=m.t;
+    $('#rPlay').textContent='Putar '+TRACKS[m.track].title;$('#rGo').textContent=m.go;
+    $('#rPlay').onclick=()=>load(m.track,true);
+    $('#rGo').onclick=()=>{ if(m.tab){showTab(m.tab);go('break')} else {go('focus')} };
+    $('#result').classList.add('show');
+  }
+})();
+</script>
+
+</body>
+</html>
